@@ -1,0 +1,13 @@
+packages:
+  "framer-motion": "For complex scanning animations, staggered reveals, and number counting effects"
+  "recharts": "For the Sentiment Radar donut chart and Price vs Authenticity scatter plot"
+  "clsx": "For conditional class merging"
+  "tailwind-merge": "For conditional class merging"
+  "lucide-react": "For UI icons"
+
+images: []
+
+notes:
+  - "This is a frontend-only application. All analysis logic is mocked in src/lib/mock-logic.ts"
+  - "The app uses a custom 'Cyber-Violet' dark theme defined in index.css"
+  - "No backend API calls are made; the form submission triggers a local timeout simulation"

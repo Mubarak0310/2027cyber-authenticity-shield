@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Compiled output
+dist/
+tmp/
+out-tsc/
+*.tsbuildinfo
+
+# Logs & caches
+.cache/
+.local/
+npm-debug.log*
+yarn-error.log*
+testem.log*
+libpeerconnection.log
+coverage/
+
+# IDEs and OS files
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db

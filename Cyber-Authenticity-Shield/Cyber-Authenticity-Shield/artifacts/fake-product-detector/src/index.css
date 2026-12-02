@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  
+  --color-success: hsl(var(--success));
+  --color-success-foreground: hsl(var(--success-foreground));
+  
+  --color-warning: hsl(var(--warning));
+  --color-warning-foreground: hsl(var(--warning-foreground));
+  
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --animate-scan: scan 3s linear infinite;
+  --animate-pulse-glow: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-grid-pan: grid-pan 20s linear infinite;
+}
+
+:root {
+  /* Cyber-Violet Dark Theme */
+  --background: 260 60% 4%; /* Very deep dark purple/black */
+  --foreground: 260 20% 95%; /* Off-white with slight purple tint */
+  
+  --card: 260 55% 8%; /* Slightly lighter than bg */
+  --card-foreground: 260 20% 95%;
+  
+  --primary: 280 100% 65%; /* Neon Violet */
+  --primary-foreground: 0 0% 100%;
+  
+  --secondary: 260 40% 15%; /* Muted purple */
+  --secondary-foreground: 260 20% 90%;
+  
+  --accent: 180 100% 50%; /* Cyan for contrast */
+  --accent-foreground: 0 0% 0%;
+  
+  --destructive: 340 100% 55%; /* Neon Pink/Red */
+  --destructive-foreground: 0 0% 100%;
+  
+  --success: 140 100% 50%; /* Neon Green */
+  --success-foreground: 0 0% 0%;
+  
+  --warning: 40 100% 50%; /* Neon Orange/Yellow */
+  --warning-foreground: 0 0% 0%;
+  
+  --border: 280 50% 20%;
+  --input: 260 50% 12%;
+  --ring: 280 100% 65%;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-body antialiased min-h-screen selection:bg-primary/30 selection:text-primary-foreground;
+    background-image: 
+      radial-gradient(circle at 50% 0%, hsl(var(--primary) / 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 100% 100%, hsl(var(--accent) / 0.05) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-wide uppercase;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-card/60 backdrop-blur-xl border border-primary/20 shadow-[0_4px_30px_rgba(0,0,0,0.5)];
+  }
+  
+  .glow-text {
+    text-shadow: 0 0 10px hsl(var(--primary) / 0.7);
+  }
+  
+  .glow-text-destructive {
+    text-shadow: 0 0 15px hsl(var(--destructive) / 0.8);
+  }
+
+  .glow-text-success {
+    text-shadow: 0 0 15px hsl(var(--success) / 0.8);
+  }
+  
+  .neon-border {
+    box-shadow: inset 0 0 0 1px hsl(var(--primary) / 0.5), 0 0 15px hsl(var(--primary) / 0.3);
+  }
+  
+  .scanline-bg {
+    background: linear-gradient(to bottom, 
+      rgba(255,255,255,0), 
+      rgba(255,255,255,0) 50%, 
+      rgba(0,0,0,0.2) 50%, 
+      rgba(0,0,0,0.2)
+    );
+    background-size: 100% 4px;
+  }
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(1000%); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; box-shadow: 0 0 20px hsl(var(--destructive)/0.5); }
+  50% { opacity: 0.6; box-shadow: 0 0 40px hsl(var(--destructive)/0.8); }
+}
+
+@keyframes grid-pan {
+  0% { background-position: 0 0; }
+  100% { background-position: 50px 50px; }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.hover-elevate {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-elevate:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px -10px hsl(var(--primary) / 0.3);
+}
+
+/* Custom Scrollbar for cyber feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.6);
+}
